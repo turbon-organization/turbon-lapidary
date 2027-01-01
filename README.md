@@ -11,12 +11,9 @@ It works from screenshots of the running product and from the code. It measures 
     <td valign="top" width="50%"><img src="before-after-desktop.png" width="100%" alt="The renders page on desktop, before and after one pass of the skill"></td>
     <td valign="top" width="50%"><img src="before-after-mobile.png" width="100%" alt="The same page at 390 px wide, before and after one pass of the skill"></td>
   </tr>
-  <tr>
-    <td valign="top" colspan="2" align="center"><img src="before-after-invoices.png" width="62%" alt="An invoices page at 1280 px and at 320 px, before and after one pass of the skill"></td>
-  </tr>
 </table>
 
-Same page, same data in each pair. Every defect the pass fixed carries a frame: red where it was broken, green on the same region once it is clean.
+Same page, same data in both halves. Every defect the pass fixed carries a frame: red where it was broken, green on the same region once it is clean.
 
 ## What it catches
 
