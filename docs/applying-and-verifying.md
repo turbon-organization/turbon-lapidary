@@ -12,6 +12,7 @@ Open this after the yes: how to apply, what to clean up, how to verify, and what
 ## Verify
 
 - Verification is two things: re-run the same measurement and compare the numbers, and look at the running product where it can be run. Neither alone is verification, and no render stands in for either: you never verify by producing an image of the proposed state.
+- The comparison is a script diff, not a look: the before and after outputs of the same measurement script, element by element, with the difference printed. A screen whose numbers did not move is not sent to a model at all; only the screens the diff changed go back for the visual verdict, each as one full view scaled to 1400 pixels plus a 1:1 crop of the changed region.
 - Re-measure the numbers from your findings after the change and put the measured value in the manifest's After cell, next to the old one.
 - Re-run the page-width check after every change that can move anything else, and state the document width against the viewport width each time.
 - Right-to-left: re-run both measurements, the per-character x and the glyph positions in the pixels, and compare them with the before numbers.
