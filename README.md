@@ -4,6 +4,12 @@ A skill for repairing the layout of an interface that already exists, without ch
 
 It works from screenshots of the running product and from the code. It measures what is wrong, writes the fix as a change list you approve, and applies it only after you say yes. It never draws a mockup, never re-themes, and never changes behaviour.
 
+## Before and after
+
+<img src="before-after-desktop.png" width="49%" alt="The renders page on desktop, before and after one pass of the skill"> <img src="before-after-mobile.png" width="49%" alt="The same page at 390 px wide, before and after one pass of the skill">
+
+Same page, same data in both halves. Every defect the pass fixed carries a frame: red where it was broken, green on the same region once it is clean.
+
 ## What it catches
 
 Overlap, clipping and overflow, horizontal page overflow, scroll containers and sticky bars, columns and rows that do not line up, uneven grouping and spacing, controls that do not match each other, hit targets that are too small, states that shift the layout, controls a keyboard cannot reach, hierarchy and density, lists that grow, empty, loading and failed states, long text, and right-to-left text.
