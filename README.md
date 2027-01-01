@@ -6,7 +6,12 @@ It works from screenshots of the running product and from the code. It measures 
 
 ## Before and after
 
-<img src="before-after-desktop.png" width="49%" alt="The renders page on desktop, before and after one pass of the skill"> <img src="before-after-mobile.png" width="49%" alt="The same page at 390 px wide, before and after one pass of the skill">
+<table>
+  <tr>
+    <td valign="top" width="50%"><img src="before-after-desktop.png" width="100%" alt="The renders page on desktop, before and after one pass of the skill"></td>
+    <td valign="top" width="50%"><img src="before-after-mobile.png" width="100%" alt="The same page at 390 px wide, before and after one pass of the skill"></td>
+  </tr>
+</table>
 
 Same page, same data in both halves. Every defect the pass fixed carries a frame: red where it was broken, green on the same region once it is clean.
 
