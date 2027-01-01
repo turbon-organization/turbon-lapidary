@@ -32,26 +32,13 @@ Each finding carries the number it came from and how that number was obtained, s
 
 Put the folder where your agent loads skills from. For an agent that reads a `SKILL.md`, that is the whole install: the folder, with `SKILL.md` at its root.
 
-For Claude Code, a personal skill goes in `~/.claude/skills/turbon-lapidary/`, so that path holds `SKILL.md` and `docs/`. Other agents have their own skills directory; the requirement is the same, `SKILL.md` at the root of the folder.
+For Claude Code, a personal skill goes in `~/.claude/skills/turbon-lapidary/`, so that path holds `SKILL.md`. Other agents have their own skills directory; the requirement is the same, `SKILL.md` at the root of the folder.
 
 ## Files
 
 | Path | What it holds |
 | --- | --- |
-| `SKILL.md` | The core: the loop, who does what, the report format, and the trigger list for the documents below. |
-| `docs/collecting-evidence.md` | Driving the interface and capturing it: control inventory, surface family, capture rules. |
-| `docs/screen-states.md` | Which states to capture and what each one must show. |
-| `docs/measuring.md` | How every number is obtained, and the tolerance that decides what counts as a defect. |
-| `docs/checks.md` | The check list for structure, space and content. |
-| `docs/accessibility.md` | Hit targets, keyboard reach, and the defects that are reported rather than repaired. |
-| `docs/right-to-left.md` | Right-to-left text and geometry. |
-| `docs/manifest.md` | The manifest: columns, cells, and what a not-run row must carry. |
-| `docs/writing-the-report.md` | The two lines, the worked example, the language rule, and the yes gate. |
-| `docs/scope-and-approval.md` | What may be changed, what waits for its own approval, and what never to touch. |
-| `docs/applying-and-verifying.md` | Applying, cleaning up, verifying, and the handback. |
-| `docs/limits-and-traps.md` | When a stage cannot be done honestly, and the ways this work fails. |
-
-Only `SKILL.md` is read at the start. Each document in `docs/` is opened when its trigger fires, so a run that is planning or reporting does not carry the check list.
+| `SKILL.md` | The whole method: the questions to answer, the loop, who does what, the measurement rules and the check list, the report format, and the approval gate. |
 
 ## Licence
 
