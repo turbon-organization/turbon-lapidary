@@ -11,24 +11,42 @@ The detail lives in `docs/`, each file opened on the trigger named at the end. A
 
 ## The loop
 
-1. Build the evidence: open every surface, capture each one whole.
-2. Write findings with measured numbers, worst first.
-3. Run the checks and record a verdict for each in the manifest.
-4. Write the report: two lines per finding, the manifest, the recommendation, the proposals.
-5. Wait for an explicit yes.
-6. Apply, one finding at a time where the edit can move anything else.
-7. Verify by re-measuring, then hand back.
+1. Build the evidence: open every surface, capture each one whole at its own pixel size.
+2. Run the measurement script and keep its output: every box, gap, content size and computed style the checks need, as numbers.
+3. Write findings with measured numbers, worst first.
+4. Run the checks and record a verdict for each in the manifest.
+5. Write the report: two lines per finding, the manifest, the recommendation, the proposals.
+6. Wait for an explicit yes.
+7. Apply, one finding at a time where the edit can move anything else.
+8. Re-run the same script, diff it against the before run, and hand back.
+
+## The script measures, the eyes judge
+
+The numbers come from a script run against the live page, not from looking. `getBoundingClientRect` for position and size, `scrollWidth` and `scrollHeight` against `clientWidth` and `clientHeight` for what is cut, `getComputedStyle` for colour, size and spacing, the document's scroll width against the viewport's, and the same values read again after the edit. The two runs are diffed by the script. A number in a report with no script line behind it is not a finding.
+
+The model's eyes do the one job a number cannot: the visual verdict. Is it ugly, does it read as broken, does this still look like the same product. Eyes never produce a number.
+
+What reaches the model is small on purpose: the full screen scaled so its long edge is at most 1400 pixels, plus one crop at 1:1 for each region the script flagged or the eye suspects. Never the native print whole. A 2400 by 3300 capture arrives at about 1140 by 1568, where a two-pixel overlap is one pixel and a twelve-pixel collision is six.
+
+## Proving the fix
+
+A fix is not proved by the edit. It is proved by the pair of pictures a stranger can read without being told anything. Four rules hold every before-and-after pair, and a pair that breaks one of them is not a pair to send.
+
+- **Nothing leaves.** Every element the before state shows, the after state shows. The fix arranges and gives space; it does not delete. When an element genuinely must go, its replacement stands in the same place and the change is named beside it, so a reader sees a swap and not a gap.
+- **A fixed defect shows itself.** Every defect the count claims must be obvious to the eye with no explanation: text really cut, an element riding another, a column inside a column, a row that is visibly taller. If the two states look alike at the size the reader sees them, the defect is not fixed in the picture. Break it harder in the before state or drop it from the count.
+- **The number is the picture.** The count equals the defects actually visible in the pair. No frame on healthy UI, no frame on empty space, and no frame whose before and after are the same.
+- **The eyes judge, not the code.** Read the rendered pair yourself, defect by defect, at the size the reader will see it. A passing test, a clean diff and a written description are not that check.
 
 ## Who works
 
 - You are the main model: you own the run, decide the assembly and the order, execute after the yes, and answer for the result.
-- The default worker is one helper with a clean context. It does the whole job end to end, from the prints to the report, and hands the report back. A clean context carries none of the conversation, so the work is judged on the product rather than on what was said about it. One agent is cheaper, and this file does not default to a team.
-- Your part by default: receive that report, present it to the user and collect the yes. You do not do the reading yourself by default.
-- Helpers read and propose. A helper never edits the product, never renders, never generates an image. It returns findings with measured numbers and their source, a recommendation, and its proposed edits in the code's terms. Reconcile what comes back: conflicting fixes for one shared component are your call.
-- A helper also establishes what its controls do and looks for dead code, duplication, conflicting implementations and anything that exists but is not wired, reported as wiring findings kept separate from layout findings and scoped to its own surfaces. Reconcile those too, decide which are real, and check every proposal against the evidence it came with and confirm it does not change how the product runs.
-- With no helpers available you do the reading and the proposing yourself, and reconciliation does not apply.
-- Splitting is the exception, taken only when the work genuinely needs it: several independent surfaces that would take materially longer in one pass, or scopes that need independent eyes. When you split, split by coherent scope, a surface or a group of related surfaces and never a single element: one helper per surface or per group of like surfaces, never more helpers than scopes, five is the ceiling: past five reconciliation costs more than the split saves, and a surface is never split between two helpers. Fewer than two scopes and there is nothing to split: you do it yourself. Write each brief in English and send only what its scope needs, the images of that helper's own scope and nothing else, which control opens which surface, and the instructions; a surface outside its scope is not its finding to make.
-- This job repairs a page that already exists, and the screenshots are prints of it; it does not build one. If and only if there is no page at all and the user wants the method demonstrated, one surface is built once: the one helper builds it, and with several helpers you build it and they inspect that one surface. A helper never builds a surface of its own, and two helpers never work from two different versions of one.
+- You do not read screens for findings by default. You hand each screen to an inspector and receive its findings.
+- The inspector is a separate agent with a fixed brief and no history. docs/inspection-brief.md carries the whole of what it is told and the whole of its procedure: the platform, the screen, the images, what it must not touch, and the control that opens the screen. No conversation, no earlier report, no user's words beyond the screen's name. The brief is the same fields every run, and it never grows.
+- The inspector reads and proposes. It never edits the product, never renders, never generates an image. It returns findings with measured numbers and their source, a recommendation, and its proposed edits in the code's terms. Reconcile what comes back: conflicting fixes for one shared component are your call.
+- It also establishes what its controls do and looks for dead code, duplication, conflicting implementations and anything that exists but is not wired, reported as wiring findings kept separate from layout findings and scoped to its own screen. Reconcile those too, decide which are real, and check every proposal against the evidence it came with and confirm it does not change how the product runs.
+- With no inspector available you do the reading and the proposing yourself, and reconciliation does not apply.
+- Splitting is the exception, taken only when the work genuinely needs it: several independent surfaces that would take materially longer in one pass, or scopes that need independent eyes. When you split, split by coherent scope, a surface or a group of related surfaces and never a single element: one inspector per surface or per group of like surfaces, never more inspectors than scopes, five is the ceiling: past five reconciliation costs more than the split saves, and a surface is never split between two. Fewer than two scopes and there is nothing to split: you do it yourself. Write each brief in English and send only what its scope needs, the images of that inspector's own scope and nothing else, which control opens which surface, and the instructions; a surface outside its scope is not its finding to make.
+- This job repairs a page that already exists, and the screenshots are prints of it; it does not build one. If and only if there is no page at all and the user wants the method demonstrated, one surface is built once: the one inspector builds it, and with several inspectors you build it and they inspect that one surface. An inspector never builds a surface of its own, and two inspectors never work from two different versions of one.
 - A delegated agent that cannot reach the user presents the report to whoever delegated it and asks that agent for the yes; no agent approves its own report.
 - Keep the findings you accept, say which you rejected and why in the report, and carry one set, one surface order, one fix order into it. Only after everything is validated and the order decided does the user hear anything about the findings; a request for missing evidence goes as soon as it is known.
 
@@ -49,6 +67,7 @@ The detail lives in `docs/`, each file opened on the trigger named at the end. A
 
 Each line is an instruction, not a suggestion. Open the file before you do the thing it names.
 
+- **docs/inspection-brief.md**: open it before you hand a screen to an inspector. The fixed brief, what it is told, what it returns, and the inspector's whole procedure.
 - **docs/collecting-evidence.md**: open it before you capture anything. How to drive and open the interface, the control inventory, the surface family, and the capture rules.
 - **docs/screen-states.md**: open it when a finding or a fix depends on a state, before you capture one.
 - **docs/measuring.md**: open it before you write any number. How each number is obtained, and the tolerance that decides what counts as a defect.
